@@ -1,6 +1,6 @@
 # Inventatorii
 
-Ediția educool3 pornește direct, fără autentificare sau panou de administrare. Progresul se salvează local în browser.
+Ediția educool3 are 35 de conturi noi: 30 de elevi (`user01`–`user30`) și 5 cadre didactice (`cd01`–`cd05`). Parolele se distribuie separat. Progresul se păstrează separat pentru fiecare cont.
 
 
 Joc educativ în limba română pentru copii de **clasele I–IV**, cu **200 de nivele**:
@@ -178,3 +178,7 @@ propoziții, cu ritm potrivit fiecărui tip de voce.
 - Fără derulare: pe orice ecran, tot ce trebuie apăsat e vizibil de la bun început.
 - Respectă setarea „mișcare redusă" din sistemul de operare.
 - Funcționează pe telefon și tabletă, nu doar pe calculator.
+
+## Administrare educool3
+
+Panoul este la `./admin/`. Contul `admin` poate adăuga și șterge conturi, reseta progresul și genera parole de 8 caractere. Schimbările actualizează `accounts.json` prin API-ul GitHub. Cheia dedicată este criptată în `admin/key.json`, cu parola administratorului. Datele de acces în clar se păstrează separat de repository.

@@ -3,8 +3,10 @@
    Motorul jocului: stare, progres, ecrane, cele două moduri
    de joc (construcție și investigație), stele și insigne.
    ============================================================ */
-(function () {
+window.startInventatorii = function (username, reset) {
   'use strict';
+  if (window.startInventatorii.started) return;
+  window.startInventatorii.started = true;
 
   var ART = window.ART, FX = window.FX;
 
@@ -50,7 +52,14 @@
   /* ============================================================
      STAREA JOCULUI (salvată în localStorage)
      ============================================================ */
-  var KEY = 'educool3-inventatorii-v1';
+  var KEY = 'educool3.inventatorii.v1.' + username;
+  // Resetare cerută din pagina admin/: se aplică o singură dată pe fiecare dispozitiv.
+  try {
+    if (reset && localStorage.getItem('educool3.inventatorii.reset.' + username) !== reset) {
+      localStorage.removeItem(KEY);
+      localStorage.setItem('educool3.inventatorii.reset.' + username, reset);
+    }
+  } catch (e) { }
   var S = {
     mod: 'mediu', sunet: true, voce: false, vocePref: '',
     prog: { build: {}, fix: {} },   // index nivel -> stele (1..3)
@@ -1118,4 +1127,4 @@
       $('go').onclick = function () { FX.sfx.win(); closeModal(); save(); };
     }, 500);
   }
-})();
+};
